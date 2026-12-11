@@ -32,6 +32,28 @@ The project includes:
 - Scope Document
 - Test Plan
 
+## Library v1 Use Cases
+
+The diagram uses `UC_01`–`UC_10` as PlantUML-safe aliases and displays the stable
+`UC-01`–`UC-10` IDs in each use-case ellipse.
+
+The R1–R10 requirement text was not present in the repository. The coverage column
+below provisionally follows the order of the goals in the original `library-v1.puml`;
+confirm or update these mappings against the actual requirements before sign-off.
+
+| ID | Name | Primary actor | Goal | Requirements covered |
+|---|---|---|---|---|
+| UC-01 | Borrow book | Member | A Member borrows an available book for a loan. | R1 (provisional) |
+| UC-02 | Return book | Member | A Member returns a borrowed book to close the loan. | R2 (provisional) |
+| UC-03 | Reserve book | Member | A Member reserves a book that is currently unavailable. | R3 (provisional) |
+| UC-04 | Pay fine | Member | A Member pays an outstanding library fine. | R4 (provisional) |
+| UC-05 | Search catalogue | Member or Visitor | A Member or Visitor searches the catalogue to find library items. | R5 (provisional) |
+| UC-06 | View my account | Member | A Member reviews active loans, reservations, and outstanding fines. | R6 (provisional) |
+| UC-07 | Manage catalogue | Librarian | A Librarian adds, updates, or removes catalogue records. | R7 (provisional) |
+| UC-08 | Extend loan | Member | A Member renews an eligible loan. | R8 (provisional) |
+| UC-09 | Waive fine | Librarian | A Librarian waives a fine when policy allows. | R9 (provisional) |
+| UC-10 | Track loan due dates | Member | A Member checks upcoming due dates to plan returns. | R10 (provisional) |
+
 ## Project Structure
 
 ```text
@@ -41,7 +63,9 @@ lab-07/
 │   └── plantuml.jar
 ├── diagrams/
 │   ├── hello.puml
-│   └── hello.png
+│   ├── hello.png
+│   ├── library-v1.puml
+│   └── library-v1.png
 └── specs/
 ```
 
@@ -51,6 +75,12 @@ Generate PNG:
 
 ```powershell
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/hello.puml
+```
+
+Render the library use-case diagram:
+
+```powershell
+java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-v1.puml
 ```
 
 Generate SVG:
