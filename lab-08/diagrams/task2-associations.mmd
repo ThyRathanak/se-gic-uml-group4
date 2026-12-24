@@ -1,0 +1,52 @@
+classDiagram
+
+    class Member {
+        -Long id
+        -String name
+        -String email
+        -String phone
+    }
+
+    class Student {
+        -String studentNumber
+        -String programme
+    }
+
+    class Staff {
+        -String department
+    }
+
+    class Book {
+        -Long id
+        -String title
+        -String isbn
+        -String author
+    }
+
+    class Copy {
+        -Long id
+        -String barcode
+        -String status
+        -String shelfLocation
+    }
+
+    class Loan {
+        -Long id
+        -LocalDate borrowDate
+        -LocalDate dueDate
+        -LocalDate returnDate
+    }
+
+    class Reservation {
+        -Long id
+        -LocalDate reservationDate
+        -String status
+    }
+
+    class Fine {
+        -Long id
+        -BigDecimal amount
+        -String status
+    }
+
+    class Librarian
