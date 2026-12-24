@@ -1,51 +1,81 @@
-
 classDiagram
+    class Isbn {
+        <<record>>
+        -String value
+    }
 
-    class Member {
-        -Long id
+    class Email {
+        <<record>>
+        -String value
+    }
+
+    class Librarian {
+        -String staffId
         -String name
-        -String email
-        -String phone
+        -Email email
     }
 
-    class Student {
-        -String studentNumber
-        -String programme
+    class Money {
+        <<record>>
+        -BigDecimal amount
+        -String currency
     }
 
-    class Staff {
-        -String department
+    class ReservationStatus {
+        <<enumeration>>
+        QUEUED
+        NOTIFIED
+        FULFILLED
+        CANCELLED
     }
 
-    class Book {
-        -Long id
-        -String title
-        -String isbn
-        -String author
+    class CopyStatus {
+        <<enumeration>>
+        AVAILABLE
+        ON_LOAN
+        RESERVED
+        LOST
+        WITHDRAWN
     }
 
     class Copy {
-        -Long id
         -String barcode
-        -String status
-        -String shelfLocation
-    }
-
-    class Loan {
-        -Long id
-        -LocalDate borrowDate
-        -LocalDate dueDate
-        -LocalDate returnDate
-    }
-
-    class Reservation {
-        -Long id
-        -LocalDate reservationDate
-        -String status
+        -String shelf
+        -CopyStatus status
+        +markLost() void
     }
 
     class Fine {
-        -Long id
-        -BigDecimal amount
-        -String status
+        -Money amount
+        -LocalDate issuedOn
+        -boolean paid
+        +markPaid() void
+    }
+
+    class Reservation {
+        -LocalDate placedOn
+        -int queuePosition
+        -ReservationStatus status
+    }
+
+    class Book {
+        -Isbn isbn
+        -String title
+        -List~String~ authors
+        -int publishedYear
+    }
+
+    class Member {
+        -String cardNumber
+        -String name
+        -Email email
+        -String phone
+        -boolean notifyBySms
+    }
+
+    class Loan {
+        -LocalDate borrowedOn
+        -LocalDate dueOn
+        -LocalDate returnedOn
+        +isOverdue(today: LocalDate) boolean
     }
