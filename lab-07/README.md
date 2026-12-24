@@ -94,3 +94,17 @@ java -jar tools/plantuml.jar -Playout=smetana -tsvg diagrams/hello.puml
 ITC Campus Library System.
 
 The system supports students, staff, librarians, borrowing, returning, reservations, fines, payments, catalogue management, and notifications.
+
+## Task 3 – Relationship justification (library-v2)
+
+| Relationship | From -> To | Reason | Alternative considered |
+|---|---|---|---|
+| include | UC-01, UC-02, UC-03, UC-04, UC-06, UC-08, UC-10, UC-12 -> UC-11 Authenticate | R10: every action that needs a member identity authenticates the card via the University IdP; same steps each time | copy the authentication steps into 8 use cases (duplication) |
+| extend | UC-04 Pay fine -> UC-02 Return book [fine outstanding] | R4: only a late return creates a fine; Return book works without it | include (wrong: would mean every return pays a fine) |
+| generalization | Student --\|> Member | same goals as Member (R1-R5, R9) | two unrelated actors with duplicated lines |
+| generalization | Staff --\|> Member | same goals as Member, plus UC-12 Request purchase (staff only) | keep one Member and note the difference in the spec |
+| REJECTED include | UC-05 Search catalogue -> UC-11 | R9: anonymous visitors may search without identity | - |
+| REJECTED generalization | Pay online / Pay at desk --\|> UC-04 Pay fine | same goal, only the payment step differs: handled as extensions 4a/4b in the UC-04 spec | use case generalization (two almost identical children) |
+
+Counts in library-v2: associations 17 · include 8 · extend 1 · generalization 2
+(associations > include + extend ✔)
