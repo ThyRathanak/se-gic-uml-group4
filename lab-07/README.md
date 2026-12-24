@@ -108,3 +108,32 @@ The system supports students, staff, librarians, borrowing, returning, reservati
 
 Counts in library-v2: associations 17 · include 8 · extend 1 · generalization 2
 (associations > include + extend ✔)
+
+---
+
+## Task 5 – Traceability and Review
+
+### Deliverables
+
+- [x] Created `traceability.md` with requirement coverage R1-R10 and use cases UC01-UC12.
+- [x] Added planned JUnit 6 test classes and scenario methods for UC-01, UC-02 and UC-04.
+- [x] Documented forward and backward traceability findings and open questions.
+- [x] Created `review.md` identifying 10 distinct mistakes with checklist rules and fixes.
+- [x] Created `diagrams/library-final.puml` based on library-v2.
+- [x] Added the Time actor and reminder note.
+- [x] Ran PlantUML syntax validation using `-checkonly`.
+- [x] Generated `diagrams/library-final.png`.
+
+### Six-Point UML Checklist
+
+- [x] **1. System boundary:** Named Campus Library System boundary.
+- [x] **2. Use-case goals:** Use cases represent user goals, not individual interface steps.
+- [x] **3. Actors:** External roles and supporting systems are represented correctly.
+- [x] **4. Relationships:** Include, extend and generalization arrows have correct directions.
+- [x] **5. Readability:** Diagram contains 12 use cases and avoids unnecessary decomposition.
+- [x] **6. Identification:** Every use case has a stable UC-01 to UC-12 ID.
+
+### Final Diagram
+
+- Source: `diagrams/library-final.puml`
+- Rendered image: `diagrams/library-final.png`
